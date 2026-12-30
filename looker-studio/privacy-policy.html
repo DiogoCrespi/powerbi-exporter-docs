@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Looker Studio Table &amp; Chart Exporter</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --subtle: #eef2f6;
+      --border: #dce3eb;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #0369a1;
+      --accent-soft: #f0f9ff;
+      --accent-border: #bae6fd;
+      --accent-ink: #0c4a6e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 36px 40px;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .back-link:hover { text-decoration: underline; }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .callout {
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-ink);
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    p, li { color: var(--text); }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: var(--subtle);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--subtle);
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      main { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back-link" href="./index.html">&larr; Back to Looker Studio Exporter</a>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Looker Studio Table &amp; Chart Exporter (Chrome Extension) &mdash; Effective Date: December 2026</p>
+
+    <div class="callout">
+      <strong>100% local report processing:</strong> All Looker Studio tables, pivot tables, charts, and scorecards are decoded and exported directly inside your browser. Zero report data, queries, or exported files are ever transmitted to our servers or any third party.
+    </div>
+
+    <h2>1. What Data the Extension Accesses</h2>
+    <p>
+      When you view a report on <code>https://lookerstudio.google.com/*</code> or <code>https://datastudio.google.com/*</code>, the extension passively reads the dataset responses (<code>batchedDataV2</code>) already fetched by your browser, or reads visible tables and scorecards from the active page DOM when you trigger a page scan.
+    </p>
+    <ul>
+      <li><strong>In-memory only:</strong> Captured rows exist temporarily in browser memory for the active tab and are cleared automatically when you close or navigate away from the tab, or when you click <em>Clear</em>.</li>
+      <li><strong>Local file export:</strong> CSV, JSON, and Excel (<code>.xlsx</code>) files are generated locally in your browser using <code>Blob</code> downloads and saved directly to your device.</li>
+      <li><strong>No analytics or telemetry:</strong> The extension contains zero tracking scripts, analytics SDKs, crash reporters, or advertising libraries.</li>
+    </ul>
+
+    <h2>2. Permissions Used (Aligned with manifest.json)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Permission / Host</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>storage</code></td>
+          <td>Stores your local export preferences (such as CSV delimiter) and cached Pro license status inside <code>chrome.storage.local</code>.</td>
+        </tr>
+        <tr>
+          <td><code>activeTab</code></td>
+          <td>Identifies the active Looker Studio tab when you open the extension popup so captured datasets for that tab can be listed and exported.</td>
+        </tr>
+        <tr>
+          <td><code>https://lookerstudio.google.com/*</code><br><code>https://datastudio.google.com/*</code></td>
+          <td>Allows declarative content scripts to decode loaded Looker Studio datasets and scan visible tables/scorecards locally inside your browser.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Optional Pro License Verification (Gumroad)</h2>
+    <p>
+      Using the Free tier requires no account and makes zero external network requests. If you activate a Pro license key in the extension popup, the extension sends <strong>only</strong> the license key you entered and the product identifier to Gumroad's public license verification endpoint (<code>https://api.gumroad.com/v2/licenses/verify</code>) to confirm whether the key is active.
+    </p>
+    <p>
+      Payment processing and invoicing for Pro plans are handled exclusively by Gumroad as Merchant of Record. The extension never collects, views, or stores payment card information.
+    </p>
+
+    <h2>4. Chrome Web Store Limited Use Compliance</h2>
+    <p>
+      The use and transfer of information received from Google APIs or Chrome browser APIs adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements. Data accessed on Looker Studio pages is used exclusively to deliver the user-initiated export features.
+    </p>
+
+    <h2>5. Data Retention &amp; Deletion</h2>
+    <ul>
+      <li><strong>Captured report datasets:</strong> Never persisted to disk or synced across devices; cleared automatically on tab close/navigation or via the popup's Clear button.</li>
+      <li><strong>Local preferences &amp; license cache:</strong> Stored locally in <code>chrome.storage.local</code> and removed immediately when you deactivate your license or uninstall the extension.</li>
+    </ul>
+
+    <h2>6. Contact</h2>
+    <p>
+      For privacy inquiries or support requests, contact the publisher at: <code>diogovcrespi@gmail.com</code>.
+    </p>
+
+    <footer>
+      Google Looker Studio is a trademark of Google LLC. This extension is an independent tool and is not affiliated with, sponsored by, or endorsed by Google LLC.
+    </footer>
+  </main>
+</body>
+</html>

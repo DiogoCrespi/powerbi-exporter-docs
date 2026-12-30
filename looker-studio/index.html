@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Looker Studio Table &amp; Chart Exporter — 100% Local Chrome Extension</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --subtle: #eef2f6;
+      --border: #dce3eb;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #0369a1;
+      --accent-hover: #075985;
+      --accent-soft: #f0f9ff;
+      --accent-border: #bae6fd;
+      --accent-ink: #0c4a6e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--accent); }
+    .hero {
+      max-width: 680px;
+      margin-bottom: 44px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: 36px;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: var(--subtle); }
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0 0 16px;
+    }
+    .feature-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+    .feature-table th,
+    .feature-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 14px;
+    }
+    .feature-table tr:last-child td { border-bottom: none; }
+    .feature-table th {
+      background: var(--subtle);
+      font-weight: 650;
+      color: var(--text);
+    }
+    .trust-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 40px;
+    }
+    .trust-box h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+    .trust-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    footer {
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      h1 { font-size: 28px; }
+      header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 16 16" fill="none">
+            <rect x="1.5" y="2" width="13" height="3" rx="0.8" fill="currentColor"/>
+            <rect x="1.5" y="6.8" width="3.4" height="7.2" rx="0.7" fill="currentColor" opacity="0.65"/>
+            <rect x="6.2" y="9" width="3.4" height="5" rx="0.7" fill="currentColor" opacity="0.85"/>
+            <path d="M12.5 7.2V13.8M12.5 13.8L10.6 11.9M12.5 13.8L14.4 11.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Looker Studio Exporter</span>
+      </a>
+      <nav>
+        <a href="#comparison">Free vs Pro</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="mailto:diogovcrespi@gmail.com">Support</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">Chrome Manifest V3 &middot; 100% Client-Side</span>
+      <h1>Export Looker Studio tables, charts, and pivots in one click.</h1>
+      <p class="lead">
+        Stop copying dashboards row by row. Capture typed datasets directly from loaded Google Looker Studio reports and export locally to CSV, JSON, or multi-sheet Excel (<code>.xlsx</code>).
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://diogovcrespi.gumroad.com/l/looker-exporter-pro" target="_blank" rel="noopener noreferrer">Get Pro License ($19 one-time)</a>
+        <a class="btn btn-secondary" href="./privacy-policy.html">Read Privacy Policy</a>
+      </div>
+    </section>
+
+    <section class="trust-box">
+      <h2>Zero servers. Minimal permissions. Built for enterprise compliance.</h2>
+      <p>
+        Requests only <code>storage</code> and <code>activeTab</code> on <code>lookerstudio.google.com</code> and <code>datastudio.google.com</code>. No debugger API, no cloud relays, and no tracking. Optional Pro license keys verify directly with <code>api.gumroad.com/v2/licenses/verify</code>.
+      </p>
+    </section>
+
+    <section id="comparison">
+      <h2 class="section-title">Free vs Pro (One-Time License)</h2>
+      <table class="feature-table">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Free ($0)</th>
+            <th>Pro ($19 lifetime)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CSV export (comma or semicolon, UTF-8 BOM)</td>
+            <td>Up to 500 rows per visual</td>
+            <td>Unlimited rows</td>
+          </tr>
+          <tr>
+            <td>Structured JSON export</td>
+            <td>Up to 500 rows per visual</td>
+            <td>Unlimited rows</td>
+          </tr>
+          <tr>
+            <td>Typed Excel (<code>.xlsx</code>) with native numbers, dates &amp; booleans</td>
+            <td>&mdash;</td>
+            <td>Included</td>
+          </tr>
+          <tr>
+            <td>Full Pivot table breakdown export</td>
+            <td>&mdash;</td>
+            <td>Included</td>
+          </tr>
+          <tr>
+            <td>Export All (single multi-sheet <code>.xlsx</code> workbook for the entire report)</td>
+            <td>&mdash;</td>
+            <td>Included</td>
+          </tr>
+          <tr>
+            <td>Passive <code>batchedDataV2</code> capture + live Page DOM fallback scan</td>
+            <td>Included</td>
+            <td>Included</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <span>Independent Chrome extension &mdash; not affiliated with Google LLC.</span>
+      <span>Contact: <a href="mailto:diogovcrespi@gmail.com">diogovcrespi@gmail.com</a> &middot; <a href="./privacy-policy.html">Privacy Policy</a></span>
+    </footer>
+  </div>
+</body>
+</html>
