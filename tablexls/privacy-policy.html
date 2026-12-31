@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — TableXLS HTML Table to Excel Exporter</title>
+  <style>
+    :root { --bg:#faf9f5; --ink:#141413; --muted:#575652; --accent:#166534; --line:#e4e2da; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    .wrap { max-width:780px; margin:0 auto; padding:48px 24px 72px; }
+    h1 { font-size:32px; margin:0 0 8px; }
+    .meta { color:var(--muted); font-size:14px; margin-bottom:28px; }
+    h2 { font-size:19px; margin:28px 0 10px; color:var(--accent); }
+    p, li { color:#262624; }
+    hr { border:0; border-top:1px solid var(--line); margin:32px 0; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Privacy Policy — TableXLS</h1>
+    <div class="meta">Effective Date: December 31, 2026 · Developer: Diogo Crespi</div>
+
+    <h2>1. 100% Local Data Processing</h2>
+    <p>TableXLS inspects tables on the currently active browser tab <strong>only when you click the extension icon</strong>. All HTML/ARIA table extraction, number parsing, formatting, and CSV/JSON/Markdown/Excel (.xlsx) file generation run strictly inside your browser. <strong>Zero web page content, table data, or exported files are ever sent to any external server.</strong></p>
+
+    <h2>2. Data Collection &amp; Telemetry</h2>
+    <ul>
+      <li>We do <strong>not</strong> collect browsing history, page URLs, table contents, personal data, or analytics telemetry.</li>
+      <li>We do <strong>not</strong> use cookies, ad trackers, or remote executable code.</li>
+    </ul>
+
+    <h2>3. Permissions Used</h2>
+    <ul>
+      <li><strong>activeTab &amp; scripting</strong>: Used strictly on user click to scan and highlight tables on the active tab. No background scraping or persistent all-sites host permissions are requested.</li>
+      <li><strong>storage</strong>: Used strictly to store your local export preferences (e.g., CSV delimiter, cleanup toggles) and optional Pro license verification state in <code>chrome.storage.local</code>.</li>
+    </ul>
+
+    <h2>4. Optional Pro License Verification</h2>
+    <p>If you choose to purchase an optional lifetime Pro key and activate it in the popup, the extension sends only your license key and product identifier directly to Gumroad's official API (<code>https://api.gumroad.com/v2/licenses/verify</code>) over HTTPS to confirm validity. No page data or user content is included in this request.</p>
+
+    <h2>5. Contact</h2>
+    <p>For privacy inquiries or support, email <a href="mailto:diogovcrespi@gmail.com">diogovcrespi@gmail.com</a>.</p>
+    <hr />
+    <p><a href="./index.html">&larr; Back to TableXLS</a></p>
+  </main>
+</body>
+</html>
